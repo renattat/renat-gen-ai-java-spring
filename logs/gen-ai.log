@@ -443,3 +443,15 @@ Identify and stop the process that's listening on port 8081 or configure this ap
 2026-12-04 14:26:03 [http-nio-8081-exec-1] INFO  traceId= spanId= o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
 2026-12-04 14:26:03 [http-nio-8081-exec-1] INFO  traceId= spanId= o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
 2026-12-04 14:26:03 [http-nio-8081-exec-1] INFO  traceId= spanId= o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-12-04 15:02:40 [SpringApplicationShutdownHook] INFO  traceId= spanId= o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-04 15:02:40 [tomcat-shutdown] INFO  traceId= spanId= o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - Starting GenAiJavaSpringApplication using Java 26.0.2.1 with PID 21640 (C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring\gen-ai-java-spring\target\classes started by New in C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring)
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-04 15:02:44 [main] INFO  traceId= spanId= o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 756 ms
+2026-12-04 15:02:45 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-12-04 15:02:45 [main] INFO  traceId= spanId= o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-12-04 15:02:45 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - Started GenAiJavaSpringApplication in 1.948 seconds (process running for 2.27)

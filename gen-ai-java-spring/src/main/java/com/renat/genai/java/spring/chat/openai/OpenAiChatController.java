@@ -1,6 +1,7 @@
 package com.renat.genai.java.spring.chat.openai;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.ChatClientResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,11 +26,11 @@ public class OpenAiChatController {
     }
 
     @PostMapping("/summarize")
-    public String summarize(@RequestBody String message) {
+    public ChatClientResponse summarize(@RequestBody String message) {
         return chatClient.prompt()
                 .user(message)
                 .system(SYSTEM_PROMPT)
                 .call()
-                .content();
+                .chatClientResponse();
     }
 }
