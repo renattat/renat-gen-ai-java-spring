@@ -1,0 +1,36 @@
+2026-12-03 21:08:39 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - Starting GenAiJavaSpringApplication using Java 26.0.2.1 with PID 22952 (C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring\gen-ai-java-spring\target\classes started by New in C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring)
+2026-12-03 21:08:39 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 21:08:40 [main] INFO  traceId= spanId= o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-12-03 21:08:40 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2026-12-03 21:08:40 [main] INFO  traceId= spanId= o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-03 21:08:40 [main] INFO  traceId= spanId= o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 21:08:40 [main] INFO  traceId= spanId= o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 801 ms
+2026-12-03 21:08:41 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2026-12-03 21:08:41 [main] WARN  traceId= spanId= o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-12-03 21:08:41 [main] INFO  traceId= spanId= o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-03 21:08:41 [main] ERROR traceId= spanId= o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8081 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8081 or configure this application to listen on another port.
+
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - Starting GenAiJavaSpringApplication using Java 26.0.2.1 with PID 26872 (C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring\gen-ai-java-spring\target\classes started by New in C:\Users\New\Desktop\Udemy\Build production-ready AI apps with Spring AI\projects\renat\gen-ai-java-spring)
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-03 21:09:20 [main] INFO  traceId= spanId= o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 687 ms
+2026-12-03 21:09:21 [main] INFO  traceId= spanId= o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+2026-12-03 21:09:21 [main] INFO  traceId= spanId= o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+2026-12-03 21:09:21 [main] INFO  traceId= spanId= c.r.g.j.s.GenAiJavaSpringApplication - Started GenAiJavaSpringApplication in 1.758 seconds (process running for 2.054)
