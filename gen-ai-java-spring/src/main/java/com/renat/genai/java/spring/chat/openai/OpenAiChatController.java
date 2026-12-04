@@ -20,9 +20,11 @@ public class OpenAiChatController {
 
 
     private final ChatClient chatClient;
+    private final OpenAiService openAiService;
 
-    public OpenAiChatController(@Qualifier("openAIChatClient") ChatClient chatClient) {
+    public OpenAiChatController(@Qualifier("openAIChatClient") ChatClient chatClient, OpenAiService openAiService) {
         this.chatClient = chatClient;
+        this.openAiService = openAiService;
     }
 
     @PostMapping("/summarize")
@@ -32,6 +34,11 @@ public class OpenAiChatController {
                 .system(SYSTEM_PROMPT)
                 .call()
                 .chatClientResponse();
+    }
+
+    @PostMapping("/summarize-with-openai-java-client")
+    public String summarizeWithOpenAIJavaClient(@RequestBody String message) {
+        return openAiService.chat(message);
     }
 
     @PostMapping("/summarize-meeting-notes")
