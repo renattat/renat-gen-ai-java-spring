@@ -11,6 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/openai/chat")
 public class OpenAiChatController {
 
+    private final static String SYSTEM_PROMPT = "You are a helpful assistant that summarize any given content. " +
+            "Ensure the summary is concise, informative, and captures the key points. " +
+            "Use a friendly and approachable tone while maintaining professionalism." +
+            "Do not answer anything other than the summarization. If the question is not about summarization, " +
+            "response with 'I can only help with summarization tasks.'";
+
+
     private final ChatClient chatClient;
 
     public OpenAiChatController(@Qualifier("openAIChatClient") ChatClient chatClient) {
@@ -21,6 +28,7 @@ public class OpenAiChatController {
     public String summarize(@RequestBody String message) {
         return chatClient.prompt()
                 .user(message)
+                .system(SYSTEM_PROMPT)
                 .call()
                 .content();
     }
