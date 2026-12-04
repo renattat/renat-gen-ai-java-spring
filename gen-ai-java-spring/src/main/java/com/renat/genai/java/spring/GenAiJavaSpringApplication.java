@@ -9,5 +9,4 @@ public class GenAiJavaSpringApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(GenAiJavaSpringApplication.class, args);
 	}
-
 }

@@ -1,11 +1,12 @@
 server:
-  port: 8082
+  port: 8081
 
 spring:
   application:
     name: gen-ai-java-spring
   ai:
     openai:
+      base-url: https://api.aitunnel.ru/v1
       api-key: ${OPENAI_API_KEY}
       chat:
         options:
@@ -16,4 +17,4 @@ logging:
   level:
     root: INFO
     com.renat.genai.java.spring: INFO
-    org.soringframework.ai: INFO
+    org.springframework.ai: INFO
