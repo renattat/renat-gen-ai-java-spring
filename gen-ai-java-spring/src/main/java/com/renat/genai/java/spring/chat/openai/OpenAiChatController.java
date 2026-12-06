@@ -18,6 +18,10 @@ public class OpenAiChatController {
             "Do not answer anything other than the summarization. If the question is not about summarization, " +
             "response with 'I can only help with summarization tasks.'";
 
+    private final static String SYSTEM_PROMPT_CODE = "You are a senior engineer. Generate code based on the given description. " +
+            "Ensure the code is idiomatic, efficient, and follows best practices.";
+
+
 
     private final ChatClient chatClient;
     private final OpenAiService openAiService;
@@ -61,5 +65,14 @@ public class OpenAiChatController {
                 .call()
                 .content();
 
+    }
+
+    @PostMapping("/generate-code")
+    public String generateCode(@RequestBody String message) {
+        return chatClient.prompt()
+                .user(message)
+                .system(SYSTEM_PROMPT_CODE)
+                .call()
+                .content();
     }
 }

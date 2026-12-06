@@ -9,9 +9,9 @@ spring:
       base-url: https://api.aitunnel.ru/v1
       api-key: ${OPENAI_API_KEY}
       chat:
-        options:
-          model: gpt-4o
-
+          model: deepseek-v4.1-flash
+#          model: gpt-4o
+#          model: gemini-3.1-flash-lite
 
 logging:
   level:
