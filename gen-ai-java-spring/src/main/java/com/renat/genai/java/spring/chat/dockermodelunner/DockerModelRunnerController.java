@@ -1,6 +1,7 @@
 package com.renat.genai.java.spring.chat.dockermodelunner;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,9 +28,14 @@ public class DockerModelRunnerController {
 
     @PostMapping("/linkedin-post-generator")
     public String generateLinkedPost(@RequestBody String message) {
+        var chatOptions = ChatOptions.builder()
+                .model("qwen3-vl:2B-UD-Q4_K_XL")
+                .maxTokens(50);
+
         return chatClient.prompt()
                 .system(SYSTEM_PROMPT)
                 .user(message)
+                .options(chatOptions)
                 .call()
                 .content();
     }
