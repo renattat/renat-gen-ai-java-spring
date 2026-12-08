@@ -3,6 +3,7 @@ package com.renat.genai.java.spring.chat.openai;
 import com.renat.genai.java.spring.chat.openai.dto.response.SummarizationResponse;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.ChatClientResponse;
+import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
@@ -149,6 +150,19 @@ public class OpenAiChatController {
     public String test(@RequestBody String message) {
         return chatClient.prompt()
                 .user(message)
+                .call()
+                .content();
+    }
+
+    @PostMapping("/general-chat")
+    public String generateChat(@RequestBody String message) {
+        var chatOptions = ChatOptions.builder()
+                .maxTokens(200)
+                .temperature(0.2);
+
+        return chatClient.prompt()
+                .user(message)
+                .options(chatOptions)
                 .call()
                 .content();
     }
