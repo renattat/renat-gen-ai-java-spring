@@ -3,10 +3,14 @@ package com.renat.genai.java.spring.chat.openai;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.ChatClientResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import reactor.core.publisher.Flux;
+
+import java.time.Duration;
 
 @RestController
 @RequestMapping("/api/openai/chat")
@@ -20,7 +24,6 @@ public class OpenAiChatController {
 
     private final static String SYSTEM_PROMPT_CODE = "You are a senior engineer. Generate code based on the given description. " +
             "Ensure the code is idiomatic, efficient, and follows best practices.";
-
 
 
     private final ChatClient chatClient;
@@ -38,6 +41,17 @@ public class OpenAiChatController {
                 .system(SYSTEM_PROMPT)
                 .call()
                 .chatClientResponse();
+    }
+
+    @PostMapping(value = "/summarize-with-streaming", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> summarizeWithStreaming(@RequestBody String message) {
+        return chatClient.prompt()
+                .user(message)
+                .system(SYSTEM_PROMPT)
+                .stream()
+                .content()
+                .bufferTimeout(5, Duration.ofMillis(200))
+                .map(tokenList -> String.join(",", tokenList));
     }
 
     @PostMapping("/summarize-with-openai-java-client")
@@ -72,6 +86,14 @@ public class OpenAiChatController {
         return chatClient.prompt()
                 .user(message)
                 .system(SYSTEM_PROMPT_CODE)
+                .call()
+                .content();
+    }
+
+    @PostMapping("/test")
+    public String test(@RequestBody String message) {
+        return chatClient.prompt()
+                .user(message)
                 .call()
                 .content();
     }

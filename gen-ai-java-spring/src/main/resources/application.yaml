@@ -6,13 +6,13 @@ spring:
     name: gen-ai-java-spring
   ai:
     openai:
-#      base-url: https://api.aitunnel.ru
-      base-url: http://127.0.0.1:12434/engines/llama.cpp/v1 # to use docker model # here llama.cmp is engine to run model
+      base-url: https://api.aitunnel.ru/v1
+#      base-url: http://127.0.0.1:12434/engines/llama.cpp/v1 # to use docker model # here llama.cmp is engine to run model
       api-key: ${OPENAI_API_KEY}
       chat:
-          model: ai/gemma3:1B-Q4_K_M # in docker
-#          model: deepseek-v4.1-flash
-#          model: gpt-4o
+#          model: ai/gemma3:1B-Q4_K_M # in docker
+#          model: sonar-pro-search
+          model: gpt-4o
 #          model: gemini-3.1-flash-lite
     ollama:
       base-url: http://localhost:11434
