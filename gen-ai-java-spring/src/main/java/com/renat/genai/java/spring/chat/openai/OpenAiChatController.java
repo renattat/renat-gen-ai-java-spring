@@ -158,7 +158,8 @@ public class OpenAiChatController {
     public String generateChat(@RequestBody String message) {
         var chatOptions = ChatOptions.builder()
                 .maxTokens(200)
-                .temperature(0.2);
+                .temperature(0.2)
+                .topP(0.8);
 
         return chatClient.prompt()
                 .user(message)
