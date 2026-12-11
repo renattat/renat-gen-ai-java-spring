@@ -1,5 +1,6 @@
 package com.renat.genai.java.spring.config;
 
+import com.renat.genai.java.spring.chat.advisor.ErrorWrappingAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -16,10 +17,11 @@ public class AiProviderConfig {
     @Bean("openAIChatClient")
     ChatClient openAICHatClient(OpenAiChatModel openAiChatModel,
                                 SimpleLoggerAdvisor simpleLoggerAdvisor,
-                                SafeGuardAdvisor safeGuardAdvisor) {
+                                SafeGuardAdvisor safeGuardAdvisor,
+                                ErrorWrappingAdvisor errorWrappingAdvisor) {
 
         return ChatClient.builder(openAiChatModel)
-                .defaultAdvisors(safeGuardAdvisor, simpleLoggerAdvisor)
+                .defaultAdvisors(simpleLoggerAdvisor, safeGuardAdvisor, errorWrappingAdvisor)
                 .build();
     }
 
