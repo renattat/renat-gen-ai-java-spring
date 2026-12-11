@@ -159,7 +159,8 @@ public class OpenAiChatController {
         var chatOptions = ChatOptions.builder()
                 .maxTokens(200)
                 .temperature(0.2)
-                .topP(0.8);
+                .topP(0.8)
+                .stopSequences(List.of("END_OF_PARAGRAPH"));
 
         return chatClient.prompt()
                 .user(message)

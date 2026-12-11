@@ -28,3 +28,4 @@ logging:
     root: INFO
     com.renat.genai.java.spring: INFO
     org.springframework.ai: INFO
+    org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor: DEBUG
