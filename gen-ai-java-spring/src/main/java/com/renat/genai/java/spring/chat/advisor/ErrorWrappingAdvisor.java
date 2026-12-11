@@ -1,7 +1,5 @@
 package com.renat.genai.java.spring.chat.advisor;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.renat.genai.java.spring.chat.openai.dto.response.SummarizationResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClientRequest;
@@ -16,6 +14,7 @@ import org.springframework.ai.chat.model.Generation;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
 import reactor.core.publisher.Flux;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
@@ -42,16 +41,12 @@ public class ErrorWrappingAdvisor implements CallAdvisor, StreamAdvisor {
         if (!assistantMessage.startsWith("...json") && !assistantMessage.startsWith("{")) {
             SummarizationResponse summarizationResponse = new SummarizationResponse(null, null, assistantMessage);
 
-            try {
-                chatClientResponse = chatClientResponse.mutate()
-                        .chatResponse(ChatResponse.builder()
-                                .generations(List.of(new Generation(new AssistantMessage(objectMapper.writeValueAsString(summarizationResponse)))))
-                                .build())
-                        .context(Map.copyOf(chatClientRequest.context()))
-                        .build();
-            } catch (JsonProcessingException e) {
-                throw new RuntimeException(e);
-            }
+            chatClientResponse = chatClientResponse.mutate()
+                    .chatResponse(ChatResponse.builder()
+                            .generations(List.of(new Generation(new AssistantMessage(objectMapper.writeValueAsString(summarizationResponse)))))
+                            .build())
+                    .context(Map.copyOf(chatClientRequest.context()))
+                    .build();
         }
 
         return chatClientResponse;
